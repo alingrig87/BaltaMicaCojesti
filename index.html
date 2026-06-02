@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balta Mică Cojești – Pescuit Sportiv Ilfov</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+
+/* ━━━━━━━━━━━━━━━━━━ TOKENS ━━━━━━━━━━━━━━━━━━ */
+:root {
+  --c-green:      #1e5c2a;
+  --c-green-mid:  #2e8b3e;
+  --c-green-lt:   #4caf50;
+  --c-green-acc:  #66bb6a;
+  --c-gold:       #f9a825;
+  --c-white:      #ffffff;
+  --bg:           #f4f9f0;
+  --bg-alt:       #ffffff;
+  --bg-card:      #ffffff;
+  --text:         #1b3e20;
+  --text-sub:     #3a5f3a;
+  --text-muted:   #5a7a5a;
+  --border:       rgba(76,175,80,.18);
+  --shadow:       rgba(30,92,42,.10);
+  --nav-bg:       #ffffff;
+  --nav-text:     #1b3e20;
+  --nav-border:   rgba(76,175,80,.15);
+  --section-line: #4caf50;
+  --tag-bg:       #e8f5e9;
+}
+[data-theme="night"] {
+  --bg:           #0b1a0f;
+  --bg-alt:       #0f2014;
+  --bg-card:      #132018;
+  --text:         #d0e8d0;
+  --text-sub:     #9ecf9e;
+  --text-muted:   #7ab87a;
+  --border:       rgba(102,187,106,.18);
+  --shadow:       rgba(0,0,0,.50);
+  --nav-bg:       #0b1a0f;
+  --nav-text:     #d0e8d0;
+  --nav-border:   rgba(102,187,106,.18);
+  --section-line: #66bb6a;
+  --tag-bg:       #132018;
+}
+
+/* ━━━━━━━━━━━━━━━━━━ RESET ━━━━━━━━━━━━━━━━━━ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background .5s, color .5s;
+}
+@media(max-width:768px){ body { padding-bottom: 66px; } }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ━━━━━━━━━━━━━━━━━━ NAVBAR ━━━━━━━━━━━━━━━━━━ */
+.navbar {
+  position: fixed; top:0; left:0; right:0; z-index:500;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 2px 16px var(--shadow);
+  transition: background .5s, border-color .5s;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 1.25rem; height: 62px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.nav-logo img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 1px 6px rgba(30,92,42,.3)); transition:transform .35s; }
+.nav-logo:hover img { transform:scale(1.08); }
+.nav-logo-text { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:900; color:var(--c-green); line-height:1.1; transition:color .5s; }
+[data-theme="night"] .nav-logo-text { color:var(--c-green-acc); }
+.nav-logo-text small { display:block; font-family:'Lato',sans-serif; font-weight:400; font-size:.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+.nav-links { display:flex; gap:.15rem; list-style:none; }
+.nav-links a { display:block; padding:6px 12px; font-size:.82rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--nav-text); border-radius:6px; transition:background .2s, color .2s; }
+.nav-links a:hover { background:rgba(76,175,80,.12); color:var(--c-green-mid); }
+@media(max-width:768px){ .nav-links { display:none; } }
+.nav-phone { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
+.nav-phone a { display:inline-flex; align-items:center; gap:6px; background:var(--c-green); color:#fff; padding:7px 14px; border-radius:30px; font-weight:700; font-size:.82rem; transition:background .2s, transform .2s; white-space:nowrap; }
+.nav-phone a:hover { background:var(--c-green-mid); transform:translateY(-1px); }
+@media(max-width:480px){ .nav-phone a span.tel-num { display:none; } }
+#themeToggle { width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--bg-card); font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .3s, background .5s, border-color .5s; flex-shrink:0; padding:0; }
+#themeToggle:hover { transform:scale(1.15) rotate(20deg); }
+
+/* ━━━━━━━━━━━━━━━━━━ PAGE HEADER ━━━━━━━━━━━━━━━━━━ */
+.page-header { padding:5.5rem 1.25rem 1.5rem; background:var(--bg-alt); border-bottom:1px solid var(--border); transition:background .5s, border-color .5s; }
+.ph-inner { max-width:700px; margin:0 auto; }
+.ph-status { display:inline-flex; align-items:center; gap:7px; background:rgba(76,175,80,.12); border:1px solid rgba(76,175,80,.35); border-radius:30px; padding:5px 14px; font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--c-green-mid); margin-bottom:1rem; transition:color .5s; }
+.ph-status::before { content:''; width:8px; height:8px; border-radius:50%; background:#4caf50; animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+.ph-title { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+.ph-title h1 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,6vw,2.6rem); font-weight:900; color:var(--text); line-height:1.05; transition:color .5s; }
+.ph-title h1 em { display:block; font-style:normal; font-size:.42em; letter-spacing:5px; text-transform:uppercase; color:var(--text-muted); font-weight:700; font-family:'Lato',sans-serif; }
+.ph-info { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.4rem; }
+.ph-chip { display:inline-flex; align-items:center; gap:6px; background:var(--bg-card); border:1px solid var(--border); border-radius:30px; padding:6px 13px; font-size:.82rem; font-weight:600; color:var(--text-sub); box-shadow:0 1px 6px var(--shadow); transition:background .5s, border-color .5s, color .5s; }
+.ph-chip i { color:var(--c-gold); font-size:.85rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:1rem; justify-content:flex-start; }
+@media(max-width:500px){ .cta-row { justify-content:center; } .ph-title { flex-direction:column; align-items:flex-start; gap:.6rem; } }
+
+/* ━━━━━━━━━━━━━━━━━━ BUTTONS ━━━━━━━━━━━━━━━━━━ */
+.btn { display:inline-flex; align-items:center; gap:11px; padding:15px 30px; border-radius:50px; font-family:'Lato',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.4px; border:none; cursor:pointer; text-decoration:none; transition:transform .2s, box-shadow .2s; white-space:nowrap; }
+.btn i { font-size:1.2rem; }
+.btn:active { transform:scale(.96); }
+.btn-wa  { background:linear-gradient(135deg,#25d366,#128c7e); color:#fff; box-shadow:0 8px 28px rgba(37,211,102,.50); }
+.btn-wa:hover  { transform:translateY(-3px); box-shadow:0 14px 36px rgba(37,211,102,.65); }
+.btn-wz  { background:linear-gradient(135deg,#33ccff,#0099cc); color:#fff; box-shadow:0 8px 28px rgba(51,204,255,.50); }
+.btn-wz:hover  { transform:translateY(-3px); box-shadow:0 14px 36px rgba(51,204,255,.65); }
+.btn-gm  { background:linear-gradient(135deg,#ea4335,#c5221f); color:#fff; box-shadow:0 8px 28px rgba(234,67,53,.50); }
+.btn-gm:hover  { transform:translateY(-3px); box-shadow:0 14px 36px rgba(234,67,53,.65); }
+.btn-tel { background:linear-gradient(135deg,#f9a825,#e65100); color:#fff; box-shadow:0 8px 28px rgba(249,168,37,.50); }
+.btn-tel:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(249,168,37,.65); }
+@media(max-width:600px){ .btn { padding:14px 22px; font-size:.97rem; gap:9px; } .btn i { font-size:1.1rem; } }
+
+/* ━━━━━━━━━━━━━━━━━━ SECTIONS ━━━━━━━━━━━━━━━━━━ */
+.section { padding:4.5rem 1.5rem; transition:background .5s; }
+.section.alt { background:var(--bg-alt); }
+.wrap { max-width:1000px; margin:0 auto; }
+.section-head { display:flex; align-items:center; gap:14px; margin-bottom:2.2rem; }
+.section-head h2 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.4rem); color:var(--text); font-weight:900; transition:color .5s; }
+.section-head-line { flex:1; height:2px; background:linear-gradient(90deg,var(--section-line),transparent); border-radius:2px; transition:background .5s; }
+.section-head h2 i { color:var(--c-gold); margin-right:8px; font-size:.9em; }
+
+/* ━━━━━━━━━━━━━━━━━━ TARIFE ━━━━━━━━━━━━━━━━━━ */
+.tarife-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+.tarif-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.3rem; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 12px var(--shadow); transition:background .5s, border-color .5s, transform .25s; }
+.tarif-card:hover { transform:translateY(-3px); }
+.tarif-card.highlight { border-color:rgba(76,175,80,.4); background:linear-gradient(135deg,var(--bg-card),rgba(76,175,80,.06)); }
+.tarif-card.free { border:2px solid #4caf50; background:linear-gradient(135deg,rgba(76,175,80,.10),rgba(76,175,80,.04)); box-shadow:0 2px 16px rgba(76,175,80,.22); animation:freeGlow 2.4s ease-in-out infinite; }
+[data-theme="night"] .tarif-card.free { background:linear-gradient(135deg,rgba(76,175,80,.14),rgba(76,175,80,.06)); }
+@keyframes freeGlow { 0%,100%{box-shadow:0 2px 16px rgba(76,175,80,.22)}50%{box-shadow:0 4px 28px rgba(76,175,80,.50)} }
+.tarif-label { font-size:.9rem; color:var(--text-sub); transition:color .5s; display:flex; align-items:center; }
+.tarif-label i { color:var(--c-green-mid); margin-right:6px; width:16px; text-align:center; flex-shrink:0; }
+[data-theme="night"] .tarif-label i { color:var(--c-green-acc); }
+.tarif-price { font-weight:900; font-size:1.1rem; color:var(--c-green); transition:color .5s; }
+[data-theme="night"] .tarif-price { color:#66bb6a; }
+.tarif-free-txt { display:inline-flex; align-items:center; gap:5px; background:linear-gradient(135deg,#2e7d32,#4caf50); color:#fff; font-weight:900; font-size:.82rem; letter-spacing:1.5px; padding:5px 12px; border-radius:30px; white-space:nowrap; box-shadow:0 2px 10px rgba(76,175,80,.45); }
+.tarif-free-txt::before { content:'\f058'; font-family:'Font Awesome 6 Free'; font-weight:900; font-size:.85rem; }
+.tarif-note { margin-top:1rem; font-size:.85rem; color:var(--text-muted); background:var(--bg-card); border-left:4px solid var(--c-gold); border-radius:0 10px 10px 0; padding:.9rem 1.1rem; line-height:1.75; transition:background .5s, color .5s; }
+.tarif-note strong { color:var(--c-gold); }
+
+/* ━━━━━━━━━━━━━━━━━━ REGULAMENT ━━━━━━━━━━━━━━━━━━ */
+.reg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.2rem; }
+.reg-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem 1.4rem 1.2rem 1.1rem; display:flex; gap:1rem; align-items:flex-start; box-shadow:0 2px 12px var(--shadow); transition:background .5s, border-color .5s; }
+.reg-num { flex-shrink:0; width:34px; height:34px; background:var(--c-green); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:.8rem; margin-top:2px; }
+[data-theme="night"] .reg-num { background:#1e5c2a; }
+.reg-body h4 { font-size:.88rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--text); margin-bottom:5px; transition:color .5s; }
+.reg-body h4 i { color:var(--c-green-mid); margin-right:7px; width:16px; text-align:center; }
+[data-theme="night"] .reg-body h4 i { color:var(--c-green-acc); }
+.reg-body p { font-size:.87rem; color:var(--text-muted); line-height:1.65; transition:color .5s; }
+.reg-body p strong { color:var(--text-sub); }
+[data-theme="night"] .reg-body p strong { color:var(--text-sub); }
+.reg-warn { color:#c62828; font-weight:700; }
+
+/* ━━━━━━━━━━━━━━━━━━ FACILITĂȚI ━━━━━━━━━━━━━━━━━━ */
+.bonus-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.8rem; }
+.bonus-item { display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:.9rem; color:var(--text); box-shadow:0 2px 8px var(--shadow); transition:background .5s, border-color .5s, color .5s; }
+.bonus-item i { color:var(--c-green-mid); font-size:1rem; width:18px; text-align:center; flex-shrink:0; }
+[data-theme="night"] .bonus-item i { color:var(--c-green-acc); }
+.bonus-item.bonus-free { border:2px solid #4caf50; background:linear-gradient(135deg,rgba(76,175,80,.10),rgba(76,175,80,.03)); font-weight:700; color:var(--c-green); animation:freeGlow 2.4s ease-in-out infinite; }
+[data-theme="night"] .bonus-item.bonus-free { color:#81c784; }
+.bonus-item.bonus-free i { color:#f9a825; font-size:1.1rem; }
+
+/* ━━━━━━━━━━━━━━━━━━ ACCES ━━━━━━━━━━━━━━━━━━ */
+.acces-card { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:1.5rem; box-shadow:0 2px 16px var(--shadow); transition:background .5s, border-color .5s; }
+.acces-step { display:flex; align-items:flex-start; gap:12px; margin-bottom:.9rem; font-size:.9rem; color:var(--text-sub); line-height:1.6; }
+.acces-step:last-child { margin-bottom:0; }
+.acces-step i { color:var(--c-green-mid); margin-top:2px; flex-shrink:0; font-size:1rem; }
+.acces-info { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem; }
+.acces-badge { display:inline-flex; align-items:center; gap:6px; background:var(--tag-bg); border:1px solid var(--border); border-radius:30px; padding:5px 13px; font-size:.82rem; font-weight:700; color:var(--text); }
+.acces-badge i { color:var(--c-gold); }
+
+/* ━━━━━━━━━━━━━━━━━━ CONTACT SECTION ━━━━━━━━━━━━━━━━━━ */
+.contact-section { background:var(--c-green); padding:4rem 1.5rem; text-align:center; transition:background .5s; }
+[data-theme="night"] .contact-section { background:#0a1f0d; }
+.contact-section h2 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,5vw,2.4rem); color:#fff; margin-bottom:.8rem; }
+.contact-section h2 i { margin-right:10px; }
+.contact-section p { color:rgba(255,255,255,.78); font-size:.95rem; line-height:1.95; max-width:480px; margin:0 auto 2rem; }
+.contact-section strong { color:#fff; }
+
+/* ━━━━━━━━━━━━━━━━━━ FOOTER ━━━━━━━━━━━━━━━━━━ */
+footer { background:#0f2a14; padding:2.5rem 1.5rem; text-align:center; border-top:3px solid var(--c-green-acc); transition:background .5s; }
+[data-theme="night"] footer { background:#060e08; }
+.footer-logo { display:inline-flex; align-items:center; gap:10px; margin-bottom:1rem; }
+.footer-logo span { font-family:'Playfair Display',serif; font-weight:900; font-size:1.1rem; color:#a5d6a7; }
+footer p { color:rgba(165,214,167,.72); font-size:.83rem; line-height:2.1; }
+footer a { color:#81c784; }
+.footer-links { display:flex; flex-wrap:wrap; gap:.3rem .8rem; justify-content:center; margin:1rem 0 .5rem; }
+.footer-links a { font-size:.8rem; color:rgba(165,214,167,.65); font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.footer-links a:hover { color:#a5d6a7; }
+.footer-links a i { margin-right:5px; font-size:.8rem; }
+
+/* ━━━━━━━━━━━━━━━━━━ MOBILE BOTTOM BAR ━━━━━━━━━━━━━━━━━━ */
+.mob-bar { display:none; }
+@media(max-width:768px){
+  body { padding-bottom:66px; }
+  .mob-bar { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:400; background:#ffffff; border-top:1px solid #e0e0e0; box-shadow:0 -2px 16px rgba(0,0,0,.12); }
+  [data-theme="night"] .mob-bar { background:#132018; border-top:1px solid rgba(76,175,80,.2); }
+  .mob-bar a { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:8px 2px; font-size:.52rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:#888; text-decoration:none; transition:background .15s, color .15s; position:relative; }
+  .mob-bar a:active { background:rgba(0,0,0,.04); }
+  .mob-bar a i { font-size:1.1rem; }
+  [data-theme="night"] .mob-bar a { color:rgba(255,255,255,.5); }
+  .mob-bar a.mob-sep::before { content:''; position:absolute; left:0; top:20%; bottom:20%; width:1px; background:#e0e0e0; }
+  [data-theme="night"] .mob-bar a.mob-sep::before { background:rgba(255,255,255,.1); }
+  .mob-bar .mn-tarife  { color:#e6980a; }
+  .mob-bar .mn-reg     { color:#2e7d32; }
+  .mob-bar .mn-acces   { color:#1976d2; }
+  .mob-bar .mob-tel    { color:#e6980a; }
+  .mob-bar .mob-wa     { color:#25d366; }
+  .mob-bar .mob-wz     { color:#00b0d8; }
+  .mob-bar .mob-gm     { color:#ea4335; }
+}
+
+/* ━━━━━━━━━━━━━━━━━━ UTIL ━━━━━━━━━━━━━━━━━━ */
+.gold { color:var(--c-gold); }
+
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━━━━━━━━ NAVBAR ━━━━━━━━━━━━━━━━ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="images/logo.svg" alt="Balta Mică Cojești">
+      <div class="nav-logo-text">
+        Balta Mică Cojești
+        <small>Pescuit Sportiv</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tarife">Tarife</a></li>
+      <li><a href="#regulament">Regulament</a></li>
+      <li><a href="#acces">Acces</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-phone">
+      <a href="tel:+40724090787">
+        <i class="fa-solid fa-phone"></i>
+        <span class="tel-num">0724 090 787</span>
+      </a>
+      <button id="themeToggle" title="Zi / Noapte">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ━━━━━━━━━━━━━━━━ PAGE HEADER ━━━━━━━━━━━━━━━━ -->
+<div class="page-header">
+  <div class="ph-inner">
+
+    <div class="ph-status">Deschis Non-Stop 24/7</div>
+
+    <div class="ph-title">
+      <h1>
+        <em>Balta Mică</em>
+        Cojești
+      </h1>
+    </div>
+
+    <div class="ph-info">
+      <span class="ph-chip"><i class="fa-solid fa-location-dot"></i> Sat Cojești, Belciugatele, Ilfov</span>
+      <span class="ph-chip"><i class="fa-solid fa-car"></i> ~25 km Carrefour Pantelimon</span>
+      <span class="ph-chip"><i class="fa-solid fa-water"></i> 1,5 ha · 30 standuri</span>
+      <span class="ph-chip"><i class="fa-solid fa-coins"></i> De la 80 lei / 12h</span>
+      <span class="ph-chip"><i class="fa-solid fa-users"></i> Soție &amp; copii gratuit</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-tel" href="tel:+40724090787">
+        <i class="fa-solid fa-phone"></i>
+        0724 090 787
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/40724090787" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp
+      </a>
+      <a class="btn btn-wz" href="https://waze.com/ul?q=Cojesti+Belciugatele&navigate=yes" target="_blank">
+        <i class="fa-brands fa-waze"></i>
+        Waze
+      </a>
+      <a class="btn btn-gm" href="https://maps.google.com/?q=sat+Cojesti,Belciugatele,Ilfov,Romania" target="_blank">
+        <i class="fa-solid fa-location-dot"></i>
+        Google Maps
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━ TARIFE ━━━━━━━━━━━━━━━━ -->
+<section class="section alt" id="tarife">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><i class="fa-solid fa-coins"></i> Tarife</h2>
+      <div class="section-head-line"></div>
+    </div>
+    <div class="tarife-grid">
+      <div class="tarif-card">
+        <span class="tarif-label"><i class="fa-solid fa-sun"></i> 12 ore · Zi (06:00–18:00)</span>
+        <span class="tarif-price">80 lei</span>
+      </div>
+      <div class="tarif-card highlight">
+        <span class="tarif-label"><i class="fa-solid fa-moon"></i> 12 ore · Noapte (18:00–06:00)</span>
+        <span class="tarif-price">100 lei</span>
+      </div>
+      <div class="tarif-card">
+        <span class="tarif-label"><i class="fa-solid fa-calendar-days"></i> 24 ore (18:00–18:00)</span>
+        <span class="tarif-price">150 lei</span>
+      </div>
+      <div class="tarif-card free">
+        <span class="tarif-label"><i class="fa-solid fa-users"></i> Soție &amp; copii minori (1 undiță/stand)</span>
+        <span class="tarif-free-txt">GRATUIT</span>
+      </div>
+    </div>
+    <div class="tarif-note">
+      <strong>⚠️ Atenție:</strong> Taxa se achită <strong>înainte</strong> de începerea pescuitului.
+      Bonul fiscal reprezintă acceptarea regulamentului și <strong>nu este transmisibil</strong>.
+      Rezervări necesare cu <strong>minim 24h în avans</strong> (telefonic / WhatsApp) — <em>nu este necesară rezervare pentru 12 ore zi</em>.
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ REGULAMENT ━━━━━━━━━━━━━━━━ -->
+<section class="section" id="regulament">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><i class="fa-solid fa-clipboard-list"></i> Regulament 2026</h2>
+      <div class="section-head-line"></div>
+    </div>
+    <div class="reg-grid">
+
+      <div class="reg-card">
+        <div class="reg-num">01</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-fish"></i> Unelte permise</h4>
+          <p>Maximum <strong>5 unelte</strong> per pescar (undiță sau lansetă, la alegere).<br>
+          Aruncări de <strong>maximum 40 m</strong> — fără a deranja pescarul de pe malul opus.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">02</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-coins"></i> Taxa de pescuit</h4>
+          <p>Se achită <strong>înainte</strong> de începerea pescuitului.<br>
+          Bonul fiscal = acceptarea regulamentului.<br>
+          <span class="reg-warn">Pescuitul înainte de achitarea taxei este INTERZIS.</span></p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">03</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-clock"></i> Intervale de pescuit</h4>
+          <p>☀️ Zi: <strong>06:00 – 18:00</strong><br>
+          🌙 Noapte: <strong>18:00 – 06:00</strong><br>
+          🕕 24 ore: <strong>18:00 – 18:00</strong><br>
+          <em>(indiferent de ora sosirii/plecării)</em></p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">04</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-scale-balanced"></i> Reținere pește</h4>
+          <p><strong>Nu există limită de reținere.</strong><br>
+          <span class="reg-warn">INTERZIS:</span> crap sub <strong>1 kg</strong> și orice pește peste <strong>5 kg</strong>.<br>
+          Peștele se păstrează obligatoriu în <strong>juvelnic</strong>.<br>
+          <span class="reg-warn">Plantatul este INTERZIS.</span></p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">05</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-user-group"></i> Însoțitori</h4>
+          <p>Soția și copiii minori pescuiesc <strong>GRATUIT</strong> cu o undiță,
+          exclusiv la standul ocupat.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">06</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-location-dot"></i> Stand &amp; Mașini</h4>
+          <p>Pescuitul se face <strong>doar în dreptul standului marcat</strong>.<br>
+          Accesul cu autoturismul până la stand este permis —
+          parcați aproape de stand, <strong>fără a bloca drumul de acces</strong>.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">07</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-bell"></i> Anunțarea administrației</h4>
+          <p>Obligatoriu la <strong>începutul și sfârșitul</strong> partidei.<br>
+          Administrația poate solicita prezentarea capturilor pentru postare pe Facebook.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">08</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-calendar-check"></i> Rezervări</h4>
+          <p>Minim <strong>24h în avans</strong>, doar telefonic sau WhatsApp.<br>
+          <strong>Nu este necesară rezervare</strong> pentru partida de 12 ore zi.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">09</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-volume-xmark"></i> Comportament</h4>
+          <p><span class="reg-warn">Interzis:</span> muzică tare, injurii, consum excesiv de alcool sau orice deranjare a celorlalți pescari.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">10</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-fire"></i> Grătar</h4>
+          <p>Permis doar cu <strong>grătar prevăzut cu picioare</strong>.<br>
+          <span class="reg-warn">Focul direct pe iarbă este INTERZIS.</span></p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">11</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-trash-can"></i> Curățenie</h4>
+          <p>Standul trebuie lăsat <strong>curat</strong> la plecare.
+          Se oferă <strong>saci menajeri</strong>.</p>
+        </div>
+      </div>
+
+      <div class="reg-card">
+        <div class="reg-num">12</div>
+        <div class="reg-body">
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Răspundere</h4>
+          <p>Administrația <strong>nu își asumă răspunderea</strong> pentru ruperea/agățarea firelor sau alte incidente între pescari.<br>
+          <span class="reg-warn">Nerespectarea regulamentului = evacuare fără rambursarea taxei.</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ INCLUS ━━━━━━━━━━━━━━━━ -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><i class="fa-solid fa-gift"></i> Inclus Gratuit</h2>
+      <div class="section-head-line"></div>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-item bonus-free"><i class="fa-solid fa-users"></i> Soție &amp; copii minori (1 undiță)</div>
+      <div class="bonus-item"><i class="fa-solid fa-trash-can"></i> Saci menajeri la stand</div>
+      <div class="bonus-item"><i class="fa-solid fa-car"></i> Parcare la stand</div>
+      <div class="bonus-item"><i class="fa-solid fa-sun"></i> Partide zi 06:00 – 18:00</div>
+      <div class="bonus-item"><i class="fa-solid fa-moon"></i> Partide noapte 18:00 – 06:00</div>
+      <div class="bonus-item"><i class="fa-solid fa-fish"></i> 5 unelte per pescar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ ACCES ━━━━━━━━━━━━━━━━ -->
+<section class="section" id="acces">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><i class="fa-solid fa-route"></i> Cum Ajungi</h2>
+      <div class="section-head-line"></div>
+    </div>
+    <div class="acces-card">
+      <div class="acces-step">
+        <i class="fa-solid fa-road"></i>
+        <span>Urmează <strong>DN3</strong> spre Oltenița → intră în <strong>Belciugatele</strong> → vira <strong>stânga</strong> spre Cojești (la Primărie)</span>
+      </div>
+      <div class="acces-step">
+        <i class="fa-solid fa-turn-right"></i>
+        <span>La intrarea în Cojești, <strong>dreapta</strong> și urmează indicatorul spre baltă — drum pietruit ~400 m</span>
+      </div>
+      <div class="acces-step">
+        <i class="fa-solid fa-location-dot"></i>
+        <span><strong>Sat Cojești, Belciugatele, Ilfov</strong></span>
+      </div>
+      <div class="acces-info">
+        <span class="acces-badge"><i class="fa-solid fa-car"></i> ~25 km Carrefour Pantelimon</span>
+        <span class="acces-badge"><i class="fa-solid fa-water"></i> 1,5 ha · 200m × 70m</span>
+        <span class="acces-badge"><i class="fa-solid fa-ruler-vertical"></i> Adâncime 1–2,5 m</span>
+        <span class="acces-badge"><i class="fa-solid fa-umbrella-beach"></i> 30 standuri</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━━━ -->
+<section class="contact-section" id="contact">
+  <h2><i class="fa-solid fa-fish"></i> Rezervări &amp; Contact</h2>
+  <p>
+    Sat Cojești, Belciugatele, Ilfov<br>
+    <strong>0724 090 787</strong> — telefon &amp; WhatsApp<br>
+    Rezervări cu <strong>minim 24h în avans</strong>
+  </p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn btn-tel" href="tel:+40724090787">
+      <i class="fa-solid fa-phone"></i>
+      0724 090 787
+    </a>
+    <a class="btn btn-wa" href="https://wa.me/40724090787" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i>
+      WhatsApp
+    </a>
+    <a class="btn btn-wz" href="https://waze.com/ul?q=Cojesti+Belciugatele&navigate=yes" target="_blank">
+      <i class="fa-brands fa-waze"></i>
+      Waze
+    </a>
+    <a class="btn btn-gm" href="https://maps.google.com/?q=sat+Cojesti,Belciugatele,Ilfov,Romania" target="_blank">
+      <i class="fa-solid fa-location-dot"></i>
+      Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━━━ FOOTER ━━━━━━━━━━━━━━━━ -->
+<footer>
+  <div class="footer-logo">
+    <span>Balta Mică Cojești</span>
+  </div>
+  <nav class="footer-links">
+    <a href="#tarife"><i class="fa-solid fa-coins"></i> Tarife</a>
+    <a href="#regulament"><i class="fa-solid fa-clipboard-list"></i> Regulament</a>
+    <a href="#acces"><i class="fa-solid fa-route"></i> Acces</a>
+    <a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+  </nav>
+  <p>
+    Sat Cojești · Belciugatele · Ilfov<br>
+    <a href="tel:+40724090787">0724 090 787</a> · Non-Stop 24/7
+  </p>
+</footer>
+
+<!-- ━━━━━━━━━━━━━━━━ MOBILE BOTTOM BAR ━━━━━━━━━━━━━━━━ -->
+<div class="mob-bar">
+  <a class="mn-tarife" href="#tarife">
+    <i class="fa-solid fa-coins"></i>
+    Tarife
+  </a>
+  <a class="mn-reg" href="#regulament">
+    <i class="fa-solid fa-clipboard-list"></i>
+    Regulament
+  </a>
+  <a class="mn-acces" href="#acces">
+    <i class="fa-solid fa-route"></i>
+    Acces
+  </a>
+  <a class="mob-tel mob-sep" href="tel:+40724090787">
+    <i class="fa-solid fa-phone"></i>
+    Sună
+  </a>
+  <a class="mob-wa" href="https://wa.me/40724090787" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+    WhatsApp
+  </a>
+  <a class="mob-wz" href="https://waze.com/ul?q=Cojesti+Belciugatele&navigate=yes" target="_blank">
+    <i class="fa-brands fa-waze"></i>
+    Waze
+  </a>
+  <a class="mob-gm" href="https://maps.google.com/?q=sat+Cojesti,Belciugatele,Ilfov,Romania" target="_blank">
+    <i class="fa-solid fa-location-dot"></i>
+    Hartă
+  </a>
+</div>
+
+<script>
+(function(){
+  const html = document.documentElement;
+  const btn  = document.getElementById('themeToggle');
+  function autoTheme(){ const h=new Date().getHours(); return (h>=18||h<6)?'night':'day'; }
+  function apply(t,save){
+    html.setAttribute('data-theme',t);
+    btn.textContent=t==='night'?'☀️':'🌙';
+    btn.title=t==='night'?'Comută la Zi':'Comută la Noapte';
+    if(save) localStorage.setItem('bmc_t',t);
+  }
+  apply(localStorage.getItem('bmc_t')||autoTheme(), false);
+  btn.addEventListener('click',function(){ apply(html.getAttribute('data-theme')==='night'?'day':'night', true); });
+  function schedHour(){ const now=new Date(); const ms=(60-now.getMinutes())*60000-now.getSeconds()*1000; setTimeout(function(){ if(!localStorage.getItem('bmc_t')) apply(autoTheme(),false); schedHour(); },ms); }
+  schedHour();
+})();
+</script>
+</body>
+</html>

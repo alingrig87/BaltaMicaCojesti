@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#1b5e20"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#f9a825" stroke-width="1.5"/>
+
+  <!-- fir -->
+  <line x1="41" y1="8" x2="41" y2="18" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- inel -->
+  <circle cx="41" cy="18" r="2.5" fill="none" stroke="white" stroke-width="1.5"/>
+  <!-- carlig J -->
+  <path d="M41,21 L41,36 Q41,43 34,43 Q27,43 27,36 Q27,31 30,30"
+        fill="none" stroke="white" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- barba -->
+  <path d="M30,30 L33,27" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- coada peste -->
+  <path d="M52,37 L58,30 L58,44 Z" fill="white" opacity=".9"/>
+  <!-- corp -->
+  <ellipse cx="40" cy="37" rx="13" ry="6.5" fill="white"/>
+  <!-- ochi -->
+  <circle cx="33" cy="35" r="2" fill="#1b5e20"/>
+  <circle cx="33" cy="35" r="1" fill="white"/>
+  <!-- gura la carlig -->
+  <circle cx="27" cy="37" r="1.5" fill="#a5d6a7"/>
+</svg>
